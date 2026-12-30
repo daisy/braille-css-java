@@ -138,4 +138,15 @@ public class InlineStyleTest {
 		Assert.assertTrue(selector.get(1) instanceof PseudoClass);
 		Assert.assertFalse(blocks.hasNext());
 	}
+
+	@Test
+	public void testEscapedBorderPattern() {
+		for (String value : new String[] { "\u2836", "\\2836", "\\002836" }) {
+			Term<?> pattern = new SimpleInlineStyle("border-top-pattern: " + value).getValue("border-top-pattern");
+			Assert.assertTrue(value, pattern instanceof TermDotPattern);
+			Assert.assertEquals(Character.valueOf('\u2836'), pattern.getValue());
+		}
+		Assert.assertNull(new SimpleInlineStyle("border-top-pattern: \\41").getValue("border-top-pattern"));
+		Assert.assertNull(new SimpleInlineStyle("border-top-pattern: \\2836\\2836").getValue("border-top-pattern"));
+	}
 }
