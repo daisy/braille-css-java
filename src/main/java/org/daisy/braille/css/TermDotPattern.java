@@ -7,6 +7,8 @@ import cz.vutbr.web.csskit.TermImpl;
 
 import java.io.UnsupportedEncodingException;
 
+import org.unbescape.css.CssEscape;
+
 public class TermDotPattern extends TermImpl<Character> {
 
 	private static final Pattern DOT_PATTERN_RE = Pattern.compile("[\u2800-\u28ff]");
@@ -28,7 +30,7 @@ public class TermDotPattern extends TermImpl<Character> {
 	
 	public static TermDotPattern createDotPattern(TermIdent ident) {
 		TermDotPattern pattern = new TermDotPattern();
-		String value = ident.getValue();
+		String value = CssEscape.unescapeCss(ident.getValue());
 		if (value.length() != 1) {
 			throw new IllegalArgumentException(
 					"Invalid value for TermDotPattern(" + value + ")");
